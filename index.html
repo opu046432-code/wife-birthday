@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎂</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        background: linear-gradient(45deg, #ff4e50, #fc913a);
+        font-family: Arial;
+        overflow: hidden;
+        color: white;
+    }
+
+    h1 {
+        font-size: 50px;
+        margin-top: 100px;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fff; }
+        to { text-shadow: 0 0 30px yellow; }
+    }
+
+    p {
+        font-size: 25px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        background: white;
+        color: #ff4e50;
+        cursor: pointer;
+        border-radius: 10px;
+        margin-top: 30px;
+    }
+
+    .cake {
+        font-size: 80px;
+        margin-top: 30px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<p>তোমার জীবন সুখে ভরে উঠুক ❤️</p>
+
+<div class="cake">🎂</div>
+
+<button class="btn" onclick="playWish()">Click For Surprise 🎁</button>
+
+<audio id="music" src="https://www.myinstants.com/media/sounds/happy-birthday.mp3"></audio>
+
+<script>
+// music play
+function playWish(){
+    document.getElementById("music").play();
+    alert("🎂 Happy Birthday! 🎉");
+}
+
+// confetti animation
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<100;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*5+2,
+        speed: Math.random()*3+1
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "white";
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+
+        p.y += p.speed;
+        if(p.y > canvas.height){
+            p.y = 0;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
